@@ -83,3 +83,24 @@ Stage Summary:
 - https://github.com/uzzirulzz-cyber/brockexchange.quest now serves the full BLOCKEXCHANGE.BUZZ build (5 meaningful commits + docs commit), replacing the old iteration that contained credentials in commit messages.
 - Old remote state preserved locally at remotes/origin-original/main and branch backup/pre-github.
 - Advised user to revoke the pasted token after confirming the push.
+
+---
+Task ID: 5
+Agent: Main agent (Super Z)
+Task: "check vercel and fix deployment" — verify/fix production deployment of brockexchange-quest with user-supplied Vercel token
+
+Work Log:
+- Validated Vercel token (user pbdigi-5742, team bixx); located project brockexchange-quest (prj_3l6Zt5thYdVXvJyznKaDeSEuDvIP) linked to uzzirulzz-cyber/brockexchange.quest.
+- Deployment audit: latest deployment dpl_FmzqvxoiXbY9KmD5pEF1cZEojRdz (commit 9ceee8d, "docs: record GitHub publish in worklog") — READY, PROMOTED to production, alias assigned. Prior deployments (851b570, old 692cc2a) also READY but superseded.
+- Domains: www.blockexchange.buzz → 200 (serves app); apex blockexchange.buzz → 301 redirect to www; brockexchange-quest.vercel.app → 200.
+- Env vars present: DATABASE_URL, DIRECT_URL, MONGODB_URI (production+preview).
+- Fresh browser session test (earlier "errors" were stale localhost:3000 buffers from reused browser — cleared): ZERO console errors, ZERO page errors.
+- E2E on production: login (demo auth) → dashboard renders (sidebar, welcome, balance) → trade view (chart type toggles, order book w/ grouping, market/limit/stop panel) → 25% shortcut → fee math ($784.52 + 0.78 = $785.30) → demo buy order submitted → confirmation "Demo order recorded — BUY 0.01809 BTC (simulated, no funds moved)".
+- /api route responds {"message":"Hello, world!"}.
+- Screenshot pixel-audit: 1280x577, 9182 unique colors, #151a28 cards 38.8% coverage, 89.5% dark bg — theme rendering correctly.
+- Captured screenshots/vercel-prod-dashboard.png and screenshots/vercel-prod-trade.png.
+
+Stage Summary:
+- Deployment verdict: HEALTHY — no fix required. The GitHub push already replaced the broken/old iteration; Vercel auto-deployed commit 9ceee8d successfully (build READY in ~30s, bundler turbopack, node 24.x, framework defaults).
+- Demo-mode safety labels verified live on production ("Demo Trading environment...", "Sample order book — simulated liquidity", "no funds moved").
+- Production E2E verified: auth, dashboard, trade, order simulation, API route, both custom domains.
