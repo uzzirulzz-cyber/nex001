@@ -52,3 +52,19 @@ prompt
 server.log
 # Skills directory
 /skills/
+
+# local database (sqlite)
+/db/
+*.db
+
+# sandbox / platform artifacts
+/.zscripts/
+/tests/
+/examples/
+/mini-services/
+/download/
+/Caddyfile
+.z-ai-config/
+
+# internal review artifacts
+/scripts/*.json
