@@ -45,7 +45,7 @@ function strengthOf(pw: string): { score: number; label: string; color: string }
   if (/\d/.test(pw)) score++;
   if (/[^A-Za-z0-9]/.test(pw)) score++;
   const labels = ["Very weak", "Weak", "Fair", "Good", "Strong", "Excellent"];
-  const colors = ["#EF4444", "#F87171", "#F59E0B", "#FBBF24", "#22C55E", "#4ADE80"];
+  const colors = ["#FF4757", "#FF6B7A", "#F59E0B", "#FBBF24", "#00D09C", "#00E5B0"];
   return { score, label: labels[score], color: colors[score] };
 }
 
@@ -138,9 +138,9 @@ export function RegisterView() {
     >
       <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
         {authError && (
-          <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-[#EF4444]/25 bg-[#EF4444]/10 px-3.5 py-3">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-[#FCA5A5]">{authError}</p>
+          <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-[#FF4757]/25 bg-[#FF4757]/10 px-3.5 py-3">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B7A]" aria-hidden="true" />
+            <p className="text-xs leading-relaxed text-[#FF9AA4]">{authError}</p>
           </div>
         )}
 
@@ -168,7 +168,7 @@ export function RegisterView() {
               />
             </div>
             {errors[f.key] && (
-              <p id={`reg-${f.key}-error`} className="text-xs text-[#F87171]">
+              <p id={`reg-${f.key}-error`} className="text-xs text-[#FF6B7A]">
                 {errors[f.key]}
               </p>
             )}
@@ -225,7 +225,7 @@ export function RegisterView() {
               </p>
             </div>
           )}
-          {errors.password && <p className="text-xs text-[#F87171]">{errors.password}</p>}
+          {errors.password && <p className="text-xs text-[#FF6B7A]">{errors.password}</p>}
         </div>
 
         <div className="space-y-2">
@@ -258,12 +258,12 @@ export function RegisterView() {
             </button>
           </div>
           {form.confirm && form.password === form.confirm && (
-            <p className="flex items-center gap-1.5 text-xs text-[#4ADE80]">
+            <p className="flex items-center gap-1.5 text-xs text-[#00E5B0]">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> Passwords match
             </p>
           )}
           {errors.confirm && (
-            <p id="reg-confirm-error" className="text-xs text-[#F87171]">
+            <p id="reg-confirm-error" className="text-xs text-[#FF6B7A]">
               {errors.confirm}
             </p>
           )}
@@ -284,7 +284,7 @@ export function RegisterView() {
               I agree to the{" "}
               <button
                 type="button"
-                className="font-semibold text-[#A5B4FC] hover:text-[#C7D2FE]"
+                className="font-semibold text-[#A99CFF] hover:text-[#C9C1FF]"
                 onClick={(e) => {
                   e.preventDefault();
                   toast({
@@ -298,7 +298,7 @@ export function RegisterView() {
               and{" "}
               <button
                 type="button"
-                className="font-semibold text-[#A5B4FC] hover:text-[#C7D2FE]"
+                className="font-semibold text-[#A99CFF] hover:text-[#C9C1FF]"
                 onClick={(e) => {
                   e.preventDefault();
                   toast({
@@ -311,7 +311,7 @@ export function RegisterView() {
               </button>
             </span>
           </label>
-          {errors.terms && <p className="text-xs text-[#F87171]">{errors.terms}</p>}
+          {errors.terms && <p className="text-xs text-[#FF6B7A]">{errors.terms}</p>}
         </div>
 
         <Button
@@ -343,7 +343,7 @@ export function RegisterView() {
           <button
             type="button"
             onClick={() => navigate("login")}
-            className="font-semibold text-[#A5B4FC] transition-colors hover:text-[#C7D2FE]"
+            className="font-semibold text-[#A99CFF] transition-colors hover:text-[#C9C1FF]"
           >
             Sign in instead
           </button>

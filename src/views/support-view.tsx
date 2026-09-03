@@ -50,7 +50,7 @@ export function SupportView() {
       {/* Contact cards */}
       <div className="animate-fade-up-stagger-1 grid gap-3 sm:grid-cols-2">
         <div className="glass-panel glass-card-hover rounded-3xl p-5">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4F46FF]/12 text-[#A5B4FC]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#6C5CE7]/12 text-[#A99CFF]">
             <MessageSquareText className="h-5 w-5" aria-hidden="true" />
           </span>
           <h3 className="mt-3 text-sm font-semibold text-white">Live chat</h3>
@@ -72,7 +72,7 @@ export function SupportView() {
         </div>
 
         <div className="glass-panel glass-card-hover rounded-3xl p-5">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#06B6D4]/12 text-[#22D3EE]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4D9FFF]/12 text-[#74B9FF]">
             <Mail className="h-5 w-5" aria-hidden="true" />
           </span>
           <h3 className="mt-3 text-sm font-semibold text-white">Email us</h3>
@@ -87,7 +87,7 @@ export function SupportView() {
                 description: "Your mail client would open here (demo).",
               })
             }
-            className="mt-4 h-9 w-full rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-bold hover:border-[#6366F1]/40"
+            className="mt-4 h-9 w-full rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-bold hover:border-[#8B7CF7]/40"
           >
             Compose email
           </Button>
@@ -100,7 +100,7 @@ export function SupportView() {
           title="Frequently Asked Questions"
           subtitle={`${filtered.length} article${filtered.length === 1 ? "" : "s"}`}
           action={
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#22C55E]/12 text-[#4ADE80]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#00D09C]/12 text-[#00E5B0]">
               <Headset className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
           }
@@ -129,7 +129,7 @@ export function SupportView() {
                 className={cn(
                   "rounded-2xl border transition-colors",
                   isOpen
-                    ? "border-[#6366F1]/30 bg-[#4F46FF]/[0.06]"
+                    ? "border-[#8B7CF7]/30 bg-[#6C5CE7]/[0.06]"
                     : "border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12]"
                 )}
               >
@@ -147,7 +147,7 @@ export function SupportView() {
                   <ChevronDown
                     className={cn(
                       "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300",
-                      isOpen && "rotate-180 text-[#A5B4FC]"
+                      isOpen && "rotate-180 text-[#A99CFF]"
                     )}
                     aria-hidden="true"
                   />
@@ -181,7 +181,7 @@ export function SupportView() {
         Need more help? Visit the{" "}
         <button
           onClick={() => navigate("security")}
-          className="font-semibold text-[#A5B4FC] hover:text-[#C7D2FE]"
+          className="font-semibold text-[#A99CFF] hover:text-[#C9C1FF]"
         >
           Security Center
         </button>{" "}

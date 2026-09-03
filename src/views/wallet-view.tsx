@@ -59,7 +59,7 @@ export function WalletView() {
     <div className="mx-auto max-w-7xl space-y-4 sm:space-y-6">
       {/* Portfolio header */}
       <section aria-label="Wallet overview" className="glass-panel animate-fade-up relative overflow-hidden rounded-3xl p-5 sm:p-6">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-[#4F46FF]/14 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-[#6C5CE7]/14 blur-3xl" />
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ export function WalletView() {
           action={
             <button
               onClick={() => navigate("markets")}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#A5B4FC] hover:text-[#C7D2FE]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#A99CFF] hover:text-[#C9C1FF]"
             >
               Trade markets <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -173,7 +173,7 @@ export function WalletView() {
                   </span>
                   <button
                     onClick={() => navigate("trade", { symbol: asset.symbol })}
-                    className="font-semibold text-[#A5B4FC] transition-colors hover:text-[#C7D2FE]"
+                    className="font-semibold text-[#A99CFF] transition-colors hover:text-[#C9C1FF]"
                   >
                     Trade →
                   </button>
@@ -192,7 +192,7 @@ export function WalletView() {
           action={
             <button
               onClick={() => navigate("transactions")}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#A5B4FC] hover:text-[#C7D2FE]"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#A99CFF] hover:text-[#C9C1FF]"
             >
               View All <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -205,10 +205,10 @@ export function WalletView() {
                 className={cn(
                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
                   tx.type === "deposit"
-                    ? "bg-[#22C55E]/10 text-[#4ADE80]"
+                    ? "bg-[#00D09C]/10 text-[#00E5B0]"
                     : tx.type === "withdraw"
-                      ? "bg-[#EF4444]/10 text-[#F87171]"
-                      : "bg-[#4F46FF]/10 text-[#A5B4FC]"
+                      ? "bg-[#FF4757]/10 text-[#FF6B7A]"
+                      : "bg-[#6C5CE7]/10 text-[#A99CFF]"
                 )}
               >
                 {tx.type === "deposit" && <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />}

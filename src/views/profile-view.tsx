@@ -63,8 +63,8 @@ function LinkRow({
         if (route) navigate(route);
       }}
       className={cn(
-        "group flex w-full items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 text-left transition-all hover:border-[#6366F1]/30 hover:bg-white/[0.04]",
-        isLogout && "hover:border-[#EF4444]/35"
+        "group flex w-full items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 text-left transition-all hover:border-[#8B7CF7]/30 hover:bg-white/[0.04]",
+        isLogout && "hover:border-[#FF4757]/35"
       )}
     >
       <span
@@ -74,7 +74,7 @@ function LinkRow({
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className={cn("block text-sm font-semibold text-white", isLogout && "text-[#F87171]")}>
+        <span className={cn("block text-sm font-semibold text-white", isLogout && "text-[#FF6B7A]")}>
           {title}
         </span>
         <span className="block text-xs text-muted-foreground">{description}</span>
@@ -82,7 +82,7 @@ function LinkRow({
       <ChevronRight
         className={cn(
           "h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5",
-          isLogout && "text-[#F87171]/70"
+          isLogout && "text-[#FF6B7A]/70"
         )}
         aria-hidden="true"
       />
@@ -107,7 +107,7 @@ function LinkRow({
                 logout();
                 navigate("login");
               }}
-              className="rounded-xl bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white"
+              className="rounded-xl bg-gradient-to-r from-[#DC2626] to-[#FF4757] text-white"
             >
               Log out
             </AlertDialogAction>
@@ -131,15 +131,15 @@ export function ProfileView() {
     <div className="mx-auto max-w-5xl space-y-4 sm:space-y-6">
       {/* Profile header card */}
       <section aria-label="Profile" className="glass-panel animate-fade-up relative overflow-hidden rounded-3xl p-5 sm:p-6">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#4F46FF]/16 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#6C5CE7]/16 blur-3xl" />
         <div className="flex flex-wrap items-center gap-5">
           <div className="relative">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-gradient text-2xl font-bold text-white ring-4 ring-[#4F46FF]/30">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-gradient text-2xl font-bold text-white ring-4 ring-[#6C5CE7]/30">
               {user?.avatarInitials ?? "BX"}
             </span>
             {user?.verified && (
               <span
-                className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#030712] text-[#4ADE80]"
+                className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#0B0E17] text-[#00E5B0]"
                 title="Verified demo account"
               >
                 <BadgeCheck className="h-5 w-5" aria-hidden="true" />
@@ -149,18 +149,18 @@ export function ProfileView() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-xl font-bold tracking-tight text-white">{user?.fullName}</h2>
-              <span className="rounded-full bg-[#4F46FF]/14 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A5B4FC]">
+              <span className="rounded-full bg-[#6C5CE7]/14 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A99CFF]">
                 {user?.tier} tier
               </span>
             </div>
             <p className="font-mono text-xs text-muted-foreground">{user?.id}</p>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5 text-[#A5B4FC]" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 text-[#A99CFF]" aria-hidden="true" />
                 {user?.email}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Phone className="h-3.5 w-3.5 text-[#A5B4FC]" aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 text-[#A99CFF]" aria-hidden="true" />
                 {user?.phone}
               </span>
             </div>
@@ -193,10 +193,10 @@ export function ProfileView() {
           <h3 className="text-sm font-semibold text-white">Activity & Statistics</h3>
           <div className="mt-3 grid grid-cols-2 gap-3">
             {[
-              { label: "Portfolio value", value: formatUsd(totalValue), icon: TrendingUp, tint: "#22C55E" },
-              { label: "Total trades", value: `${totalTrades}`, icon: ArrowLeftRight, tint: "#4F46FF" },
-              { label: "Watchlist assets", value: `${assets.filter((a) => a.favorite).length}`, icon: BarChart3, tint: "#06B6D4" },
-              { label: "Transactions", value: `${transactions.length}`, icon: TrendingUp, tint: "#8B5CF6" },
+              { label: "Portfolio value", value: formatUsd(totalValue), icon: TrendingUp, tint: "#00D09C" },
+              { label: "Total trades", value: `${totalTrades}`, icon: ArrowLeftRight, tint: "#6C5CE7" },
+              { label: "Watchlist assets", value: `${assets.filter((a) => a.favorite).length}`, icon: BarChart3, tint: "#4D9FFF" },
+              { label: "Transactions", value: `${transactions.length}`, icon: TrendingUp, tint: "#9B8CFF" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3.5">
                 <span
@@ -221,9 +221,9 @@ export function ProfileView() {
         <h3 className="text-sm font-semibold text-white">Connected Accounts</h3>
         <div className="mt-3 space-y-2.5">
           {[
-            { name: "Google", handle: "demo.alex@gmail.com", connected: true, tint: "#4F46FF" },
-            { name: "Wallet Connect", handle: "0x4f2…b81d", connected: true, tint: "#06B6D4" },
-            { name: "Twitter / X", handle: "Not connected", connected: false, tint: "#94A3B8" },
+            { name: "Google", handle: "demo.alex@gmail.com", connected: true, tint: "#6C5CE7" },
+            { name: "Wallet Connect", handle: "0x4f2…b81d", connected: true, tint: "#4D9FFF" },
+            { name: "Twitter / X", handle: "Not connected", connected: false, tint: "#8892A4" },
           ].map((acc) => (
             <div
               key={acc.name}
@@ -243,7 +243,7 @@ export function ProfileView() {
                 className={cn(
                   "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider",
                   acc.connected
-                    ? "bg-[#22C55E]/12 text-[#4ADE80]"
+                    ? "bg-[#00D09C]/12 text-[#00E5B0]"
                     : "bg-white/[0.04] text-muted-foreground"
                 )}
               >
@@ -258,28 +258,28 @@ export function ProfileView() {
       <section aria-label="Account shortcuts" className="animate-fade-up-stagger-3 grid gap-2.5 sm:grid-cols-2">
         <LinkRow
           icon={ShieldCheck}
-          tint="#22C55E"
+          tint="#00D09C"
           title="Privacy & Security"
           description="Password, 2FA, sessions and login history"
           route="security"
         />
         <LinkRow
           icon={Bell}
-          tint="#06B6D4"
+          tint="#4D9FFF"
           title="Notifications"
           description="Manage alerts for security, account and markets"
           route="notifications"
         />
         <LinkRow
           icon={Settings}
-          tint="#4F46FF"
+          tint="#6C5CE7"
           title="Settings"
           description="Currency, preferences and notification channels"
           route="settings"
         />
         <LinkRow
           icon={LogOut}
-          tint="#EF4444"
+          tint="#FF4757"
           title="Logout"
           description="End your demo session"
         />

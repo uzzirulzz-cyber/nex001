@@ -21,9 +21,9 @@ function LogoMark({ className, size = 36 }: { className?: string; size?: number 
     >
       <defs>
         <linearGradient id="bxGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#4F46FF" />
-          <stop offset="55%" stopColor="#6366F1" />
-          <stop offset="100%" stopColor="#06B6D4" />
+          <stop offset="0%" stopColor="#8B7CF7" />
+          <stop offset="55%" stopColor="#6C5CE7" />
+          <stop offset="100%" stopColor="#4D9FFF" />
         </linearGradient>
       </defs>
       {/* Hexagonal block */}
@@ -61,7 +61,7 @@ export function BrandLogo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <LogoMark size={size} className="drop-shadow-[0_0_12px_rgba(79,70,255,0.45)]" />
+      <LogoMark size={size} className="drop-shadow-[0_0_12px_rgba(108,92,231,0.5)]" />
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className="text-[15px] font-semibold tracking-tight text-white">

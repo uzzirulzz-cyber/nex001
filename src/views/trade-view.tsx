@@ -108,7 +108,7 @@ export function TradeView() {
               <h3 className="text-sm font-semibold text-white">Recent Trades</h3>
               <button
                 onClick={() => navigate("transactions")}
-                className="text-[11px] font-semibold text-[#A5B4FC] hover:text-[#C7D2FE]"
+                className="text-[11px] font-semibold text-[#A99CFF] hover:text-[#C9C1FF]"
               >
                 View all
               </button>
@@ -121,7 +121,7 @@ export function TradeView() {
                 >
                   <span className="flex items-center gap-1.5">
                     <ArrowLeftRight
-                      className={cn("h-3 w-3", t.usdValue >= 0 ? "text-[#4ADE80]" : "text-[#F87171]")}
+                      className={cn("h-3 w-3", t.usdValue >= 0 ? "text-[#00E5B0]" : "text-[#FF6B7A]")}
                       aria-hidden="true"
                     />
                     <span className="font-mono text-muted-foreground">{t.id}</span>

@@ -39,8 +39,8 @@ export const CATEGORY_META: Record<
   NotificationCategory,
   { label: string; color: string }
 > = {
-  security: { label: "Security", color: "#ef4444" },
-  account: { label: "Account", color: "#4f46ff" },
-  market: { label: "Market", color: "#22c55e" },
-  system: { label: "System", color: "#06b6d4" },
+  security: { label: "Security", color: "#FF4757" },
+  account: { label: "Account", color: "#6C5CE7" },
+  market: { label: "Market", color: "#00D09C" },
+  system: { label: "System", color: "#4D9FFF" },
 };

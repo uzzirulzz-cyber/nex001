@@ -61,7 +61,7 @@ export function NotificationsView() {
             size="sm"
             onClick={markAllAsRead}
             disabled={unread === 0}
-            className="h-9 gap-2 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#6366F1]/40"
+            className="h-9 gap-2 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#8B7CF7]/40"
           >
             <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Mark all read
@@ -78,7 +78,7 @@ export function NotificationsView() {
             className={cn(
               "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
               tab === t.key
-                ? "border-[#6366F1]/50 bg-[#4F46FF]/15 text-[#C7D2FE]"
+                ? "border-[#8B7CF7]/50 bg-[#6C5CE7]/15 text-[#C9C1FF]"
                 : "border-white/[0.08] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:text-slate-200"
             )}
             aria-pressed={tab === t.key}
@@ -108,8 +108,8 @@ export function NotificationsView() {
               <article
                 key={n.id}
                 className={cn(
-                  "group glass-panel flex items-start gap-3.5 rounded-2xl p-4 transition-all hover:border-[#6366F1]/25",
-                  !n.read && "border-l-[3px] border-l-[#4F46FF]"
+                  "group glass-panel flex items-start gap-3.5 rounded-2xl p-4 transition-all hover:border-[#8B7CF7]/25",
+                  !n.read && "border-l-[3px] border-l-[#6C5CE7]"
                 )}
                 aria-label={`${n.title} — ${meta.label} notification, ${n.read ? "read" : "unread"}`}
               >
@@ -131,7 +131,7 @@ export function NotificationsView() {
                     >
                       {meta.label}
                     </span>
-                    {!n.read && <span className="h-1.5 w-1.5 rounded-full bg-[#4F46FF]" aria-label="Unread" />}
+                    {!n.read && <span className="h-1.5 w-1.5 rounded-full bg-[#6C5CE7]" aria-label="Unread" />}
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{n.description}</p>
                   <p className="mt-1.5 text-[10px] text-muted-foreground/70">
@@ -143,7 +143,7 @@ export function NotificationsView() {
                   {!n.read && (
                     <button
                       onClick={() => markAsRead(n.id)}
-                      className="rounded-lg p-2 text-[#A5B4FC] transition-colors hover:bg-[#4F46FF]/12"
+                      className="rounded-lg p-2 text-[#A99CFF] transition-colors hover:bg-[#6C5CE7]/12"
                       aria-label={`Mark "${n.title}" as read`}
                       title="Mark as read"
                     >
@@ -152,7 +152,7 @@ export function NotificationsView() {
                   )}
                   <button
                     onClick={() => deleteNotification(n.id)}
-                    className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-[#EF4444]/12 hover:text-[#F87171]"
+                    className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-[#FF4757]/12 hover:text-[#FF6B7A]"
                     aria-label={`Delete "${n.title}"`}
                     title="Delete"
                   >

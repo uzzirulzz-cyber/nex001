@@ -14,7 +14,7 @@ const ICON_STYLES: Record<string, { fg: string; bg: string }> = {
   USDT: { fg: "#26A17B", bg: "rgba(38,161,123,0.16)" },
   BNB: { fg: "#F3BA2F", bg: "rgba(243,186,47,0.14)" },
   SOL: { fg: "#9945FF", bg: "rgba(153,69,255,0.16)" },
-  XRP: { fg: "#94A3B8", bg: "rgba(148,163,184,0.14)" },
+  XRP: { fg: "#8892A4", bg: "rgba(148,163,184,0.14)" },
   ADA: { fg: "#3468D1", bg: "rgba(52,104,209,0.16)" },
   DOGE: { fg: "#C2A633", bg: "rgba(194,166,51,0.14)" },
   AVAX: { fg: "#E84142", bg: "rgba(232,65,66,0.16)" },
@@ -40,7 +40,7 @@ export function CryptoIcon({
   size?: number;
   className?: string;
 }) {
-  const style = ICON_STYLES[symbol] ?? { fg: "#6366F1", bg: "rgba(99,102,241,0.16)" };
+  const style = ICON_STYLES[symbol] ?? { fg: "#8B7CF7", bg: "rgba(139, 124, 247,0.16)" };
   const isWide = symbol.length > 4;
   return (
     <span

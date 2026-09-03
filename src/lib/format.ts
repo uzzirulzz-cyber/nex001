@@ -40,7 +40,8 @@ export function formatPrice(value: number): string {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;
-  return `$${value.toFixed(4)}`;
+  // Sub-cent assets (SHIB etc.): keep enough significant digits
+  return `$${value.toFixed(6).replace(/0+$/, "").replace(/\.$/, "")}`;
 }
 
 export function formatAmount(value: number, symbol: string): string {

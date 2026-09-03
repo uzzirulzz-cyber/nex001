@@ -81,24 +81,24 @@ function SidebarNavButton({
           onClick={() => navigate(item.route)}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
+            "group relative flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
             collapsed && "justify-center px-0",
             active
-              ? "bg-brand-gradient-soft text-white"
+              ? "bg-brand-gradient text-white shadow-[0_8px_24px_-8px_rgba(108,92,231,0.75)]"
               : "text-muted-foreground hover:bg-white/[0.04] hover:text-slate-100"
           )}
         >
           {active && (
             <motion.span
               layoutId="nav-active"
-              className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-brand-gradient"
+              className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-full bg-white/70"
               transition={{ type: "spring", stiffness: 380, damping: 30 }}
             />
           )}
           <Icon
             className={cn(
               "h-[18px] w-[18px] shrink-0 transition-all",
-              active && "text-[#A5B4FC] drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]",
+              active && "text-white drop-shadow-[0_0_8px_rgba(139,124,247,0.9)]",
               !active && "group-hover:text-slate-200"
             )}
             aria-hidden="true"
@@ -122,7 +122,7 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-white/[0.06] bg-[#060B18]/90 backdrop-blur-xl transition-[width] duration-300 lg:flex",
+        "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-white/[0.06] bg-[#0D1019]/90 backdrop-blur-xl transition-[width] duration-300 lg:flex",
         sidebarCollapsed ? "w-[76px]" : "w-64"
       )}
       aria-label="Primary navigation"
@@ -171,7 +171,7 @@ export function Sidebar() {
             navigate("login");
           }}
           className={cn(
-            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#F87171]/80 transition-colors hover:bg-[#EF4444]/10 hover:text-[#F87171]",
+            "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#FF6B7A]/80 transition-colors hover:bg-[#FF4757]/10 hover:text-[#FF6B7A]",
             sidebarCollapsed && "justify-center px-0"
           )}
         >
@@ -180,7 +180,7 @@ export function Sidebar() {
         </button>
         {user && !sidebarCollapsed && (
           <div className="flex items-center gap-3 rounded-xl bg-white/[0.03] p-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white ring-2 ring-[#4F46FF]/40">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white ring-2 ring-[#8B7CF7]/45">
               {user.avatarInitials}
             </span>
             <div className="min-w-0 flex-1">
@@ -236,7 +236,7 @@ export function TopBar() {
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#030712]/80 backdrop-blur-xl"
+      className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#0B0E17]/80 backdrop-blur-xl"
       role="banner"
     >
       <div className="flex h-16 items-center gap-3 px-4 sm:gap-4 sm:px-6">
@@ -275,7 +275,7 @@ export function TopBar() {
               if (route !== "markets") navigate("markets");
               setSearchOpen(true);
             }}
-            className="h-9 w-44 rounded-xl border-white/[0.08] bg-white/[0.03] pl-9 text-sm text-slate-200 placeholder:text-muted-foreground/70 focus-visible:ring-[#6366F1]/50 lg:w-56"
+            className="h-9 w-44 rounded-xl border-white/[0.08] bg-white/[0.03] pl-9 text-sm text-slate-200 placeholder:text-muted-foreground/70 focus-visible:ring-[#8B7CF7]/50 lg:w-56"
             aria-label="Search markets"
           />
         </div>
@@ -306,7 +306,7 @@ export function TopBar() {
         >
           <Bell className="h-5 w-5" aria-hidden="true" />
           {unread > 0 && (
-            <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-gradient px-1 text-[9px] font-bold text-white">
+            <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-gradient px-1 text-[9px] font-bold text-white shadow-[0_0_10px_rgba(108,92,231,0.8)]">
               {unread}
             </span>
           )}
@@ -315,7 +315,7 @@ export function TopBar() {
         {/* Profile */}
         <button
           onClick={() => navigate("profile")}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white ring-2 ring-[#4F46FF]/40 transition-transform hover:scale-105"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white ring-2 ring-[#8B7CF7]/45 transition-transform hover:scale-105"
           aria-label="Open profile"
         >
           {user?.avatarInitials ?? "BX"}
@@ -373,20 +373,20 @@ export function MobileNavigation() {
       aria-label="Mobile navigation"
     >
       <div className="mx-auto max-w-lg px-4 pb-safe">
-        <div className="relative -translate-y-3 rounded-[26px] border border-white/[0.08] bg-[#0A0F1E]/92 px-2 py-2 shadow-[0_-8px_32px_rgba(3,7,18,0.6)] backdrop-blur-2xl">
+        <div className="relative -translate-y-3 rounded-[28px] border border-white/[0.08] bg-[#151A28]/85 px-2 py-2 shadow-[0_-8px_32px_rgba(11, 14, 23,0.6)] backdrop-blur-2xl">
           <div className="flex items-center justify-between">
             {items.slice(0, 2).map((item) => (
               <MobileNavItem key={item.route} item={item} />
             ))}
 
-            {/* Floating glowing Trade button */}
+            {/* Floating glowing Trade button — violet gradient + halo ring */}
             <button
               onClick={() => navigate("trade")}
-              className="absolute left-1/2 top-[-26px] flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full bg-brand-gradient text-white transition-transform active:scale-95 animate-pulse-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A5B4FC]"
+              className="absolute left-1/2 top-[-26px] flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full bg-brand-gradient text-white ring-4 ring-[#0B0E17] transition-transform active:scale-95 animate-pulse-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A99CFF]"
               aria-label="Trade — open exchange"
               aria-current={route === "trade" ? "page" : undefined}
             >
-              <CandlestickChart className="h-6 w-6" aria-hidden="true" />
+              <ArrowLeftRight className="h-6 w-6" aria-hidden="true" />
             </button>
 
             {items.slice(2).map((item) => (
@@ -407,8 +407,8 @@ function MobileNavItem({ item }: { item: { route: Route; label: string; icon: ty
     <button
       onClick={() => navigate(item.route)}
       className={cn(
-        "flex w-16 flex-col items-center gap-1 rounded-xl py-1.5 transition-colors",
-        active ? "text-white" : "text-muted-foreground"
+        "flex w-16 flex-col items-center gap-1 rounded-2xl py-1.5 transition-colors",
+        active ? "text-[#8B7CF7]" : "text-[#8892A4]"
       )}
       aria-current={active ? "page" : undefined}
     >
@@ -421,12 +421,12 @@ function MobileNavItem({ item }: { item: { route: Route; label: string; icon: ty
         <Icon
           className={cn(
             "h-5 w-5",
-            active && "text-[#A5B4FC] drop-shadow-[0_0_8px_rgba(99,102,241,0.8)]"
+            active && "text-[#8B7CF7] drop-shadow-[0_0_8px_rgba(139, 124, 247,0.8)]"
           )}
           aria-hidden="true"
         />
       </span>
-      <span className="text-[10px] font-medium">{item.label}</span>
+      <span className={cn("text-[10px] font-medium", active && "font-semibold")}>{item.label}</span>
     </button>
   );
 }

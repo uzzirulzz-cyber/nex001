@@ -67,10 +67,10 @@ export function LoginView() {
         {authError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-[#EF4444]/25 bg-[#EF4444]/10 px-3.5 py-3"
+            className="flex items-start gap-2.5 rounded-xl border border-[#FF4757]/25 bg-[#FF4757]/10 px-3.5 py-3"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F87171]" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-[#FCA5A5]">{authError}</p>
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B7A]" aria-hidden="true" />
+            <p className="text-xs leading-relaxed text-[#FF9AA4]">{authError}</p>
           </div>
         )}
 
@@ -98,7 +98,7 @@ export function LoginView() {
             />
           </div>
           {fieldErrors.identifier && (
-            <p id="login-identifier-error" className="text-xs text-[#F87171]">
+            <p id="login-identifier-error" className="text-xs text-[#FF6B7A]">
               {fieldErrors.identifier}
             </p>
           )}
@@ -111,7 +111,7 @@ export function LoginView() {
             </Label>
             <button
               type="button"
-              className="text-xs font-medium text-[#A5B4FC] transition-colors hover:text-[#C7D2FE]"
+              className="text-xs font-medium text-[#A99CFF] transition-colors hover:text-[#C9C1FF]"
               onClick={() =>
                 toast({
                   title: "Password reset",
@@ -151,7 +151,7 @@ export function LoginView() {
             </button>
           </div>
           {fieldErrors.password && (
-            <p id="login-password-error" className="text-xs text-[#F87171]">
+            <p id="login-password-error" className="text-xs text-[#FF6B7A]">
               {fieldErrors.password}
             </p>
           )}
@@ -192,16 +192,16 @@ export function LoginView() {
           <button
             type="button"
             onClick={() => navigate("register")}
-            className="font-semibold text-[#A5B4FC] transition-colors hover:text-[#C7D2FE]"
+            className="font-semibold text-[#A99CFF] transition-colors hover:text-[#C9C1FF]"
           >
             Create an account
           </button>
         </p>
 
-        <div className="flex items-start gap-2.5 rounded-xl border border-[#06B6D4]/20 bg-[#06B6D4]/5 px-3.5 py-3">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#4D9FFF]/20 bg-[#4D9FFF]/5 px-3.5 py-3">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#74B9FF]" aria-hidden="true" />
           <p className="text-[11px] leading-relaxed text-slate-400">
-            <span className="font-semibold text-[#22D3EE]">Demo mode:</span> any email and a
+            <span className="font-semibold text-[#74B9FF]">Demo mode:</span> any email and a
             password of 6+ characters will sign you in. No credentials are stored in the
             frontend.
           </p>

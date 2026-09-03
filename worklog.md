@@ -25,3 +25,24 @@ Stage Summary:
 - VLM visual review: dashboard "A-" (no visual bugs), trade/markets/statistics pages confirmed rendering correctly (candles, order book depth bars, donut chart).
 - Lint passes clean; dev server compiles with no errors; no page errors in browser.
 - DEMO MODE enforced everywhere: badges, demo dialogs for deposit/withdraw/transfer, simulated orders with explicit "no funds moved" copy, no sensitive data in localStorage.
+
+---
+Task ID: 2
+Agent: Main agent (Super Z)
+Task: Redesign theme + view structure per uploaded reference image (ChatGPT Image Sep 3, 2026), keeping base architecture (routes, stores, services, demo-mode safety) intact.
+
+Work Log:
+- Analyzed uploaded reference mockup via VLM (2 passes): extracted palette (bg #0B0E17, cards #151A28, primary violet #6C5CE7, active lavender #8B7CF7, mint #00D09C positive, coral #FF4757 negative, electric blue #4D9FFF secondary, muted #8892A4), 20px card radius, pill buttons/segmented controls, circular icon buttons with halos, frosted-glass bottom nav with glowing floating violet Trade button, gradient balance numbers, 3D coin illustration promo.
+- Rewrote src/app/globals.css tokens + utilities: new CSS variables, .glass-panel (solid #151A28 + hairline white border), .glass-panel-translucent, .bg-brand-gradient (135deg #8B7CF7→#6C5CE7→#5243CD), .bg-promo-gradient (#2A2150→#151A28), .text-number-gradient (white→#B8C0CE vertical fade), .icon-halo, updated glows/scrollbar/keyframes to violet.
+- scripts/theme-sweep.py: migrated 27 files of hardcoded theme hexes/rgbas to the new palette (kept crypto brand colors for icons).
+- AppShell: active sidebar item = violet gradient pill w/ glow; notification badge glow; frosted mobile nav (rounded-[28px], bg #151A28/85 blur-2xl), floating Trade button w/ ArrowLeftRight icon + ring-4 halo + pulse glow; active mobile tab lavender #8B7CF7.
+- Dashboard redesign: profile hero (avatar w/ violet ring + status dot, Welcome back + name + ID • Verified), balance card (gradient number, purple #8B7CF7 sparkline, 4 circular quick-action buttons w/ tinted halos + labels), NEW Income/Outcome cards ($1,860.00 +8.32% / $1,240.00 -3.21% per reference, demo-labeled), NEW FeatureGrid (Spot Trading→trade, P2P Trade→demo toast, Staking→demo toast, More→markets), promo card (promo gradient + isometric SVG coins/bars illustration + pill Get Started), NEW TopMovers ranked list; Watchlist/RecentActivity kept with halo icon treatment.
+- Statistics redesign: KPI cards w/ circular glowing icons, pill segmented control (gradient active), violet gradient bars w/ rounded [8,8,0,0] tops.
+- Sparkline: optional color prop; formatPrice: sub-cent precision (SHIB $0.00000918); logo gradient → violet family.
+- Fixed: missing useToast import crash in FeatureGrid; mobile Income/Outcome truncation (vertical card layout, no truncate); agent-browser form submit quirk (used requestSubmit()).
+- Verified: lint clean, no page errors, no horizontal overflow at 1280px & 375px; VLM reviews: desktop dashboard A-, full-page promo/CTA/sparkline/halos confirmed, statistics A-, trade B- (minor faint empty-state fee text), markets/wallet/transactions/profile/security/notifications/settings/support all pass; mobile dashboard+trade A (frosted nav, floating glowing Trade button, no overflow).
+
+Stage Summary:
+- Theme fully migrated to reference violet/dark-navy design system across all 13 views + auth + shell; base structure (SPA router, stores, services, DEMO_MODE safety, a11y) untouched.
+- All financial figures remain explicitly DEMO/SAMPLE; new P2P/Staking tiles are non-functional demo previews (toast), no real-service implication.
+- Screenshots: screenshots/theme-*.png (desktop+mobile).

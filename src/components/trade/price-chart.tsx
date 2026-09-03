@@ -110,7 +110,7 @@ export function PriceChart({
               className={cn(
                 "rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors",
                 interval === iv
-                  ? "bg-[#4F46FF]/20 text-[#C7D2FE]"
+                  ? "bg-[#6C5CE7]/20 text-[#C9C1FF]"
                   : "text-muted-foreground hover:bg-white/[0.05] hover:text-slate-200"
               )}
               aria-pressed={interval === iv}
@@ -133,7 +133,7 @@ export function PriceChart({
               className={cn(
                 "rounded-lg p-1.5 transition-colors",
                 kind === k
-                  ? "bg-[#4F46FF]/20 text-[#C7D2FE]"
+                  ? "bg-[#6C5CE7]/20 text-[#C9C1FF]"
                   : "text-muted-foreground hover:bg-white/[0.05] hover:text-slate-200"
               )}
               aria-pressed={kind === k}
@@ -168,7 +168,7 @@ export function PriceChart({
           </>
         ) : (
           model && (
-            <span className={positive ? "text-[#4ADE80]" : "text-[#F87171]"}>
+            <span className={positive ? "text-[#00E5B0]" : "text-[#FF6B7A]"}>
               {interval} chart · {model.change >= 0 ? "+" : ""}
               {model.change.toFixed(2)}% over range
             </span>
@@ -186,7 +186,7 @@ export function PriceChart({
         {isError && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm text-muted-foreground">
             <p>Unable to load chart data.</p>
-            <button onClick={() => refetch()} className="text-xs font-semibold text-[#A5B4FC]">
+            <button onClick={() => refetch()} className="text-xs font-semibold text-[#A99CFF]">
               Retry
             </button>
           </div>
@@ -201,8 +201,8 @@ export function PriceChart({
           >
             <defs>
               <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4F46FF" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#4F46FF" stopOpacity="0" />
+                <stop offset="0%" stopColor="#6C5CE7" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="#6C5CE7" stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -220,7 +220,7 @@ export function PriceChart({
                 <text
                   x={W - PADDING.right + 6}
                   y={model.y(p) + 3}
-                  fill="#64748B"
+                  fill="#8892A4"
                   fontSize="10"
                   fontFamily="var(--font-geist-mono)"
                 >
@@ -238,7 +238,7 @@ export function PriceChart({
                 y={model.volTop + (1 - c.volume / model.maxVol) * VOL_H}
                 height={Math.max(1, (c.volume / model.maxVol) * VOL_H)}
                 rx={1}
-                fill={c.close >= c.open ? "#22C55E" : "#EF4444"}
+                fill={c.close >= c.open ? "#00D09C" : "#FF4757"}
                 opacity={hover === i ? 0.75 : 0.28}
               />
             ))}
@@ -247,7 +247,7 @@ export function PriceChart({
             {kind === "candles" &&
               candles.map((c, i) => {
                 const up = c.close >= c.open;
-                const color = up ? "#22C55E" : "#EF4444";
+                const color = up ? "#00D09C" : "#FF4757";
                 const bodyTop = model.y(Math.max(c.open, c.close));
                 const bodyH = Math.max(1.2, Math.abs(model.y(c.open) - model.y(c.close)));
                 return (
@@ -283,7 +283,7 @@ export function PriceChart({
                 <path
                   d={`M ${closes.map((p) => `${p.x},${p.y}`).join(" L ")}`}
                   fill="none"
-                  stroke="#6366F1"
+                  stroke="#8B7CF7"
                   strokeWidth="1.8"
                   strokeLinejoin="round"
                 />
@@ -294,7 +294,7 @@ export function PriceChart({
               <path
                 d={`M ${closes.map((p) => `${p.x},${p.y}`).join(" L ")}`}
                 fill="none"
-                stroke="#06B6D4"
+                stroke="#4D9FFF"
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
@@ -307,7 +307,7 @@ export function PriceChart({
                 x2={W - PADDING.right}
                 y1={model.y(model.last.close)}
                 y2={model.y(model.last.close)}
-                stroke={positive ? "#22C55E" : "#EF4444"}
+                stroke={positive ? "#00D09C" : "#FF4757"}
                 strokeDasharray="5 4"
                 opacity="0.7"
               />
@@ -317,7 +317,7 @@ export function PriceChart({
                 width={52}
                 height={18}
                 rx={4}
-                fill={positive ? "#22C55E" : "#EF4444"}
+                fill={positive ? "#00D09C" : "#FF4757"}
               />
               <text
                 x={W - PADDING.right + 28}
@@ -355,8 +355,8 @@ export function PriceChart({
                   cx={model.x(hover)}
                   cy={model.y(hovered.close)}
                   r="3.5"
-                  fill={hovered.close >= hovered.open ? "#22C55E" : "#EF4444"}
-                  stroke="#030712"
+                  fill={hovered.close >= hovered.open ? "#00D09C" : "#FF4757"}
+                  stroke="#0B0E17"
                   strokeWidth="1.5"
                 />
               </g>
@@ -372,7 +372,7 @@ function OHLC({ label, value, highlight }: { label: string; value: number; highl
   return (
     <span className="text-muted-foreground">
       {label}{" "}
-      <span className={highlight == null ? "text-slate-300" : highlight ? "text-[#4ADE80]" : "text-[#F87171]"}>
+      <span className={highlight == null ? "text-slate-300" : highlight ? "text-[#00E5B0]" : "text-[#FF6B7A]"}>
         {formatPrice(value)}
       </span>
     </span>

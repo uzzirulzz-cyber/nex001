@@ -65,7 +65,7 @@ function StatCard({
         <p
           className={cn(
             "mt-0.5 text-xs font-semibold tabular-nums",
-            change >= 0 ? "text-[#4ADE80]" : "text-[#F87171]"
+            change >= 0 ? "text-[#00E5B0]" : "text-[#FF6B7A]"
           )}
         >
           {formatPercent(change)} · 24h
@@ -218,8 +218,8 @@ export function MarketsView() {
           action={
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
               <span className="relative flex h-2 w-2">
-                <span className="absolute h-2 w-2 animate-ping rounded-full bg-[#22C55E]/60" />
-                <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+                <span className="absolute h-2 w-2 animate-ping rounded-full bg-[#00D09C]/60" />
+                <span className="h-2 w-2 rounded-full bg-[#00D09C]" />
               </span>
               Live simulation
             </span>
@@ -258,7 +258,7 @@ export function MarketsView() {
                 className={cn(
                   "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
                   category === c.key
-                    ? "border-[#6366F1]/50 bg-[#4F46FF]/15 text-[#C7D2FE]"
+                    ? "border-[#8B7CF7]/50 bg-[#6C5CE7]/15 text-[#C9C1FF]"
                     : "border-white/[0.08] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:text-slate-200"
                 )}
                 aria-pressed={category === c.key}
@@ -442,7 +442,7 @@ function SortButton({
       onClick={() => onSort(sortKey)}
       className={cn(
         "inline-flex items-center gap-1 transition-colors hover:text-white",
-        active && "text-[#A5B4FC]"
+        active && "text-[#A99CFF]"
       )}
       aria-label={`Sort by ${label}`}
     >

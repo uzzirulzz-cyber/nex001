@@ -267,7 +267,7 @@ export function buildAllocation(): AllocationSlice[] {
     symbol: "MISC",
     value: othersValue,
     percent: (othersValue / total) * 100,
-    color: "#6366F1",
+    color: "#8B7CF7",
   });
   return slices;
 }

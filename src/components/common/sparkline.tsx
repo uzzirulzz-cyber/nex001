@@ -11,6 +11,7 @@ import { Area, AreaChart, ResponsiveContainer } from "recharts";
 export const Sparkline = memo(function Sparkline({
   data,
   positive,
+  color,
   width = 96,
   height = 34,
   showGrid = false,
@@ -18,6 +19,8 @@ export const Sparkline = memo(function Sparkline({
 }: {
   data: number[];
   positive: boolean;
+  /** Optional custom stroke color (overrides trend color) */
+  color?: string;
   width?: number;
   height?: number;
   showGrid?: boolean;
@@ -25,8 +28,10 @@ export const Sparkline = memo(function Sparkline({
 }) {
   if (!data.length) return null;
   const chartData = data.map((v, i) => ({ i, v }));
-  const color = positive ? "#22C55E" : "#EF4444";
-  const id = `spark-${positive ? "up" : "down"}`;
+  const stroke = color ?? (positive ? "#00D09C" : "#FF4757");
+  const id = color
+    ? `spark-custom-${color.replace("#", "")}`
+    : `spark-${positive ? "up" : "down"}`;
   return (
     <div
       className={className}
@@ -37,14 +42,14 @@ export const Sparkline = memo(function Sparkline({
         <AreaChart data={chartData} margin={{ top: 2, bottom: 2, left: 0, right: 0 }}>
           <defs>
             <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={color} stopOpacity={0.32} />
-              <stop offset="100%" stopColor={color} stopOpacity={0} />
+              <stop offset="0%" stopColor={stroke} stopOpacity={0.32} />
+              <stop offset="100%" stopColor={stroke} stopOpacity={0} />
             </linearGradient>
           </defs>
           <Area
             type="monotone"
             dataKey="v"
-            stroke={color}
+            stroke={stroke}
             strokeWidth={1.6}
             fill={`url(#${id})`}
             isAnimationActive={false}

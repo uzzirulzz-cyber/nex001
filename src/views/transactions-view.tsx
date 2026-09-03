@@ -48,10 +48,10 @@ const RANGES = [
 ];
 
 const TYPE_META: Record<TransactionType, { icon: typeof ArrowDownToLine; className: string }> = {
-  deposit: { icon: ArrowDownToLine, className: "bg-[#22C55E]/10 text-[#4ADE80]" },
-  withdraw: { icon: ArrowUpFromLine, className: "bg-[#EF4444]/10 text-[#F87171]" },
-  trade: { icon: Sparkles, className: "bg-[#4F46FF]/10 text-[#A5B4FC]" },
-  transfer: { icon: ArrowLeftRight, className: "bg-[#06B6D4]/10 text-[#22D3EE]" },
+  deposit: { icon: ArrowDownToLine, className: "bg-[#00D09C]/10 text-[#00E5B0]" },
+  withdraw: { icon: ArrowUpFromLine, className: "bg-[#FF4757]/10 text-[#FF6B7A]" },
+  trade: { icon: Sparkles, className: "bg-[#6C5CE7]/10 text-[#A99CFF]" },
+  transfer: { icon: ArrowLeftRight, className: "bg-[#4D9FFF]/10 text-[#74B9FF]" },
 };
 
 export function TransactionsView() {
@@ -142,7 +142,7 @@ export function TransactionsView() {
           <Button
             variant="outline"
             onClick={exportCsv}
-            className="h-9 gap-2 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#6366F1]/40"
+            className="h-9 gap-2 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#8B7CF7]/40"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export CSV
@@ -204,7 +204,7 @@ export function TransactionsView() {
               className={cn(
                 "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all",
                 type === f.key
-                  ? "border-[#6366F1]/50 bg-[#4F46FF]/15 text-[#C7D2FE]"
+                  ? "border-[#8B7CF7]/50 bg-[#6C5CE7]/15 text-[#C9C1FF]"
                   : "border-white/[0.08] bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:text-slate-200"
               )}
               aria-pressed={type === f.key}
@@ -342,7 +342,7 @@ function TxRow({ tx }: { tx: Transaction }) {
   return (
     <tr className="border-b border-white/[0.04] transition-colors last:border-0 hover:bg-white/[0.02]">
       <td className="px-3 py-3">
-        <span className="font-mono text-xs font-semibold text-[#C7D2FE]">{shortTxId(tx.id)}</span>
+        <span className="font-mono text-xs font-semibold text-[#C9C1FF]">{shortTxId(tx.id)}</span>
         <p className="mt-0.5 max-w-[220px] truncate text-[11px] text-muted-foreground">
           {tx.description}
         </p>
@@ -354,7 +354,7 @@ function TxRow({ tx }: { tx: Transaction }) {
         </span>
       </td>
       <td className="px-3 py-3 font-medium text-white">{tx.asset}</td>
-      <td className={cn("px-3 py-3 text-right font-semibold tabular-nums", positive ? "text-[#4ADE80]" : "text-[#F87171]")}>
+      <td className={cn("px-3 py-3 text-right font-semibold tabular-nums", positive ? "text-[#00E5B0]" : "text-[#FF6B7A]")}>
         {positive ? "+" : "−"}
         {formatAmount(tx.amount, tx.asset)}
       </td>

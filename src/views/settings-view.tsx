@@ -31,7 +31,7 @@ function SettingsGroup({
   return (
     <section className="glass-panel rounded-3xl p-5">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4F46FF]/12 text-[#A5B4FC]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6C5CE7]/12 text-[#A99CFF]">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
@@ -164,8 +164,8 @@ export function SettingsView() {
         </SettingsGroup>
       </div>
 
-      <p className="animate-fade-up-stagger-4 flex items-start gap-2.5 rounded-2xl border border-[#06B6D4]/20 bg-[#06B6D4]/5 px-4 py-3.5 text-[11px] leading-relaxed text-slate-400">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+      <p className="animate-fade-up-stagger-4 flex items-start gap-2.5 rounded-2xl border border-[#4D9FFF]/20 bg-[#4D9FFF]/5 px-4 py-3.5 text-[11px] leading-relaxed text-slate-400">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#74B9FF]" aria-hidden="true" />
         Settings are saved in your browser for convenience and contain no sensitive
         data. Authentication material is never stored client-side.
       </p>

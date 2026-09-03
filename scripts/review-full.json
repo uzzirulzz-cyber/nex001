@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) **Promo Card:** Yes. The top-left card displays the \"Welcome back, Alex Morgan!\" headline (which aligns with the site's \"Trade. Exchange. Grow.\" branding), includes a user avatar/coin illustration, and the layout supports the requested style, though the specific \"Get Started\" pill button is represented here by the profile verification status in this dashboard view.\n2) **Balance Sparkline:** Yes. The \"Total Balance\" card clearly features a thin purple line chart (sparkline) positioned directly above the four action buttons.\n3) **Action Button Icons:** Yes. The Deposit, Withdraw, Transfer, and More buttons each feature a circular icon background with a soft, colored glow (green, red, blue, and purple respectively).\n4) **Layout Defects:** No. The layout is clean with no overlapping elements, misalignments, or horizontal cutoffs. All cards and lists are properly contained within their grid columns.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1788457038,
+  "id": "20260904013714df80f5127ab84f0a",
+  "model": "glm-5v-turbo",
+  "object": "chat.completion",
+  "request_id": "20260904013714df80f5127ab84f0a",
+  "usage": {
+    "completion_tokens": 195,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2398,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2593
+  }
+}

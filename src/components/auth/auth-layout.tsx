@@ -37,8 +37,8 @@ export function AuthLayout({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#4F46FF]/14 blur-[120px]" />
-        <div className="absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-[#06B6D4]/10 blur-[110px]" />
+        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#6C5CE7]/14 blur-[120px]" />
+        <div className="absolute -right-32 top-1/3 h-80 w-80 rounded-full bg-[#4D9FFF]/10 blur-[110px]" />
         <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       </div>
 
@@ -89,7 +89,7 @@ export function AuthLayout({
                 </div>
                 <div className="flex items-center gap-3">
                   <Sparkline data={[43200, 43410, 43380, 43520, 43470, 43600, 43629]} positive width={80} height={28} />
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#22C55E]/12 px-2 py-0.5 text-xs font-semibold text-[#4ADE80]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#00D09C]/12 px-2 py-0.5 text-xs font-semibold text-[#00E5B0]">
                     <TrendingUp className="h-3 w-3" aria-hidden="true" /> +2.35%
                   </span>
                 </div>
@@ -100,9 +100,9 @@ export function AuthLayout({
             </div>
 
             <div className="mt-8 flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 text-[#4ADE80]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-[#00E5B0]" aria-hidden="true" />
               <span>No real funds move in this environment.</span>
-              <Sparkles className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-[#74B9FF]" aria-hidden="true" />
             </div>
           </div>
         </motion.div>

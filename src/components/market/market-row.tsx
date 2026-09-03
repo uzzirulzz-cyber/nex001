@@ -54,7 +54,7 @@ export const MarketRow = memo(function MarketRow({
         }
       }}
       className={cn(
-        "group flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-transparent px-3 py-3 text-left transition-all duration-200 hover:border-white/[0.07] hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1]/50",
+        "group flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-transparent px-3 py-3 text-left transition-all duration-200 hover:border-white/[0.07] hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B7CF7]/50",
         className
       )}
       aria-label={`Open ${asset.name} (${asset.symbol}) trading — demo price ${formatPrice(asset.price)}, ${asset.change24h >= 0 ? "+" : ""}${asset.change24h.toFixed(2)}% 24h`}
@@ -82,8 +82,8 @@ export const MarketRow = memo(function MarketRow({
         <p
           className={cn(
             "rounded-md px-1.5 py-0.5 text-sm font-semibold tabular-nums text-white transition-colors",
-            flash === "up" && "price-flash-up text-[#4ADE80]",
-            flash === "down" && "price-flash-down text-[#F87171]"
+            flash === "up" && "price-flash-up text-[#00E5B0]",
+            flash === "down" && "price-flash-down text-[#FF6B7A]"
           )}
         >
           {formatPrice(asset.price)}
@@ -91,7 +91,7 @@ export const MarketRow = memo(function MarketRow({
         <p
           className={cn(
             "text-xs font-semibold tabular-nums",
-            positive ? "text-[#4ADE80]" : "text-[#F87171]"
+            positive ? "text-[#00E5B0]" : "text-[#FF6B7A]"
           )}
         >
           {positive ? "+" : ""}
@@ -105,7 +105,7 @@ export const MarketRow = memo(function MarketRow({
           toggleFavorite(asset.symbol);
         }}
         className={cn(
-          "rounded-lg p-1.5 transition-all hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1]/50",
+          "rounded-lg p-1.5 transition-all hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B7CF7]/50",
           asset.favorite
             ? "text-[#FBBF24] drop-shadow-[0_0_6px_rgba(251,191,36,0.5)]"
             : "text-muted-foreground/40 hover:text-muted-foreground"

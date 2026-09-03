@@ -65,11 +65,11 @@ export function OrderBook({
           aria-hidden="true"
           className={cn(
             "absolute inset-y-[2px] right-0 rounded-sm",
-            isAsk ? "bg-[#EF4444]/12" : "bg-[#22C55E]/12"
+            isAsk ? "bg-[#FF4757]/12" : "bg-[#00D09C]/12"
           )}
           style={{ width: `${depth}%` }}
         />
-        <span className={cn("relative text-left font-medium", isAsk ? "text-[#F87171]" : "text-[#4ADE80]")}>
+        <span className={cn("relative text-left font-medium", isAsk ? "text-[#FF6B7A]" : "text-[#00E5B0]")}>
           {fmt(entry.price)}
         </span>
         <span className="relative text-right text-slate-300">{entry.amount.toFixed(3)}</span>
@@ -88,7 +88,7 @@ export function OrderBook({
           <select
             value={grouping}
             onChange={(e) => setGrouping(parseFloat(e.target.value))}
-            className="h-6 rounded-md border border-white/[0.08] bg-[#0D1425] px-1.5 text-[10px] font-semibold text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#6366F1]/50"
+            className="h-6 rounded-md border border-white/[0.08] bg-[#0D1425] px-1.5 text-[10px] font-semibold text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#8B7CF7]/50"
             aria-label="Grouping"
           >
             {GROUPINGS.map((g) => (
@@ -98,7 +98,7 @@ export function OrderBook({
           <select
             value={precision}
             onChange={(e) => setPrecision(parseInt(e.target.value))}
-            className="h-6 rounded-md border border-white/[0.08] bg-[#0D1425] px-1.5 text-[10px] font-semibold text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#6366F1]/50"
+            className="h-6 rounded-md border border-white/[0.08] bg-[#0D1425] px-1.5 text-[10px] font-semibold text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#8B7CF7]/50"
             aria-label="Precision"
           >
             {[1, 2, 3].map((p) => (
@@ -117,7 +117,7 @@ export function OrderBook({
       {isLoading || !book ? (
         <div className="space-y-1.5 px-3 pb-4">
           {isError && (
-            <button onClick={() => refetch()} className="w-full py-2 text-xs text-[#F87171]">
+            <button onClick={() => refetch()} className="w-full py-2 text-xs text-[#FF6B7A]">
               Unable to load order book — retry
             </button>
           )}

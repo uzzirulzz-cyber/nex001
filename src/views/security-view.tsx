@@ -63,7 +63,7 @@ function StatusCard({
         <span
           className={cn(
             "flex h-8 w-8 items-center justify-center rounded-xl",
-            tone === "good" ? "bg-[#22C55E]/12 text-[#4ADE80]" : "bg-[#F59E0B]/12 text-[#FBBF24]"
+            tone === "good" ? "bg-[#00D09C]/12 text-[#00E5B0]" : "bg-[#F59E0B]/12 text-[#FBBF24]"
           )}
         >
           <Icon className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ function StatusCard({
       <p
         className={cn(
           "mt-2 text-xl font-bold",
-          tone === "good" ? "text-[#4ADE80]" : "text-[#FBBF24]"
+          tone === "good" ? "text-[#00E5B0]" : "text-[#FBBF24]"
         )}
       >
         {value}
@@ -96,7 +96,7 @@ function SecurityRow({
   action: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-colors hover:border-[#6366F1]/25">
+    <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-colors hover:border-[#8B7CF7]/25">
       <span
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
         style={{ background: `${tint}1A`, color: tint, boxShadow: `0 0 18px ${tint}33` }}
@@ -141,13 +141,13 @@ export function SecurityView() {
 
         <SecurityRow
           icon={Key}
-          tint="#4F46FF"
+          tint="#6C5CE7"
           title="Password"
           description="Last changed 34 days ago. Use 12+ characters with mixed case, numbers and symbols."
           action={
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="outline" className="h-9 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#6366F1]/40">
+                <Button variant="outline" className="h-9 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#8B7CF7]/40">
                   Change
                 </Button>
               </AlertDialogTrigger>
@@ -181,7 +181,7 @@ export function SecurityView() {
 
         <SecurityRow
           icon={Smartphone}
-          tint="#06B6D4"
+          tint="#4D9FFF"
           title="Two-Factor Authentication"
           description="Require a time-based one-time code (TOTP) at every sign-in."
           action={
@@ -192,7 +192,7 @@ export function SecurityView() {
                   onCheckedChange={(v) => (v ? setPending2fa(true) : setPending2fa(true))}
                   aria-label="Toggle two-factor authentication"
                 />
-                <span className={cn("text-xs font-semibold", twoFactor ? "text-[#4ADE80]" : "text-muted-foreground")}>
+                <span className={cn("text-xs font-semibold", twoFactor ? "text-[#00E5B0]" : "text-muted-foreground")}>
                   {twoFactor ? "On" : "Off"}
                 </span>
               </div>
@@ -229,13 +229,13 @@ export function SecurityView() {
 
         <SecurityRow
           icon={MonitorSmartphone}
-          tint="#8B5CF6"
+          tint="#9B8CFF"
           title="Device Management"
           description="Review devices that have accessed your account and revoke access."
           action={
             <Button
               variant="outline"
-              className="h-9 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#6366F1]/40"
+              className="h-9 rounded-xl border-white/[0.1] bg-white/[0.03] text-xs font-semibold hover:border-[#8B7CF7]/40"
               onClick={() =>
                 toast({
                   title: "Device management (demo)",
@@ -250,7 +250,7 @@ export function SecurityView() {
 
         <SecurityRow
           icon={Bell}
-          tint="#22C55E"
+          tint="#00D09C"
           title="Security Notifications"
           description="Get alerts for new logins, password changes and withdrawals."
           action={
@@ -265,7 +265,7 @@ export function SecurityView() {
                 }
                 aria-label="Toggle security notifications"
               />
-              <span className="text-xs font-semibold text-[#4ADE80]">On</span>
+              <span className="text-xs font-semibold text-[#00E5B0]">On</span>
             </div>
           }
         />
@@ -280,14 +280,14 @@ export function SecurityView() {
               key={s.device}
               className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4F46FF]/10 text-[#A5B4FC]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6C5CE7]/10 text-[#A99CFF]">
                 {s.device.includes("iOS") ? <Smartphone className="h-4.5 w-4.5" aria-hidden="true" /> : <Laptop className="h-4.5 w-4.5" aria-hidden="true" />}
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-white">
                   {s.device}
                   {s.current && (
-                    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#22C55E]/12 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#4ADE80]">
+                    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[#00D09C]/12 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#00E5B0]">
                       <Check className="h-2.5 w-2.5" aria-hidden="true" /> This device
                     </span>
                   )}
@@ -299,7 +299,7 @@ export function SecurityView() {
               {!s.current && (
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <Button variant="ghost" className="h-8 rounded-lg px-3 text-xs font-semibold text-[#F87171] hover:bg-[#EF4444]/10">
+                    <Button variant="ghost" className="h-8 rounded-lg px-3 text-xs font-semibold text-[#FF6B7A] hover:bg-[#FF4757]/10">
                       Revoke
                     </Button>
                   </AlertDialogTrigger>
@@ -313,7 +313,7 @@ export function SecurityView() {
                     <AlertDialogFooter>
                       <AlertDialogCancel className="rounded-xl border-white/10 bg-white/[0.03]">Cancel</AlertDialogCancel>
                       <AlertDialogAction
-                        className="rounded-xl bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white"
+                        className="rounded-xl bg-gradient-to-r from-[#DC2626] to-[#FF4757] text-white"
                         onClick={() => toast({ title: "Session revoked (demo)" })}
                       >
                         Revoke
@@ -333,7 +333,7 @@ export function SecurityView() {
         <div className="mt-3 divide-y divide-white/[0.05]">
           {LOGIN_HISTORY.map((h) => (
             <div key={h.device} className="flex flex-wrap items-center gap-3 py-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03] text-[#A5B4FC]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.03] text-[#A99CFF]">
                 <LogIn className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -350,8 +350,8 @@ export function SecurityView() {
             </div>
           ))}
         </div>
-        <p className="mt-3 flex items-center gap-2 rounded-xl bg-[#06B6D4]/8 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-400">
-          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+        <p className="mt-3 flex items-center gap-2 rounded-xl bg-[#4D9FFF]/8 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-400">
+          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#74B9FF]" aria-hidden="true" />
           Sample login history — connect an authorized backend for real audit logs.
         </p>
       </section>

@@ -129,14 +129,14 @@ export function DemoActionDialog({
       <DialogContent className="glass-panel-strong max-w-sm rounded-2xl border-white/10 p-6 sm:max-w-md">
         {done ? (
           <div className="flex flex-col items-center gap-4 py-4 text-center">
-            <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#22C55E]/12">
-              <ShieldCheck className="h-7 w-7 text-[#4ADE80]" aria-hidden="true" />
-              <span className="absolute inset-0 rounded-full border border-[#22C55E]/30" />
+            <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#00D09C]/12">
+              <ShieldCheck className="h-7 w-7 text-[#00E5B0]" aria-hidden="true" />
+              <span className="absolute inset-0 rounded-full border border-[#00D09C]/30" />
             </span>
             <div>
               <h3 className="text-lg font-semibold text-white">Demo {action} recorded</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">
-                Transaction <span className="font-mono text-xs text-[#22D3EE]">{done.id}</span> was
+                Transaction <span className="font-mono text-xs text-[#74B9FF]">{done.id}</span> was
                 added to your activity log with status{" "}
                 <span className="font-medium capitalize text-slate-200">{done.status}</span>.
               </p>
@@ -159,7 +159,7 @@ export function DemoActionDialog({
             <DialogHeader>
               <div className="flex items-center justify-between gap-2 pr-6">
                 <DialogTitle className="flex items-center gap-2.5 text-lg">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient-soft text-[#A5B4FC]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient-soft text-[#A99CFF]">
                     <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   {meta?.title}
@@ -167,7 +167,7 @@ export function DemoActionDialog({
                 <DemoBadge compact />
               </div>
               <DialogDescription className="pt-1 text-left text-xs leading-relaxed text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#06B6D4]/10 px-2 py-1 text-[10px] font-semibold text-[#22D3EE]">
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#4D9FFF]/10 px-2 py-1 text-[10px] font-semibold text-[#74B9FF]">
                   <Info className="h-3 w-3" aria-hidden="true" /> SIMULATION ONLY
                 </span>
                 {meta?.helper} Real transactions require a connected, authorized backend.

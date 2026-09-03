@@ -136,7 +136,7 @@ export function TradingPanel({
             className={cn(
               "rounded-xl py-2.5 text-sm font-bold transition-all",
               side === "buy"
-                ? "bg-[#22C55E]/16 text-[#4ADE80] ring-1 ring-[#22C55E]/40 shadow-[0_0_20px_rgba(34,197,94,0.15)]"
+                ? "bg-[#00D09C]/16 text-[#00E5B0] ring-1 ring-[#00D09C]/40 shadow-[0_0_20px_rgba(34,197,94,0.15)]"
                 : "bg-white/[0.03] text-muted-foreground hover:bg-white/[0.06]"
             )}
             aria-pressed={side === "buy"}
@@ -149,7 +149,7 @@ export function TradingPanel({
             className={cn(
               "rounded-xl py-2.5 text-sm font-bold transition-all",
               side === "sell"
-                ? "bg-[#EF4444]/16 text-[#F87171] ring-1 ring-[#EF4444]/40 shadow-[0_0_20px_rgba(239,68,68,0.15)]"
+                ? "bg-[#FF4757]/16 text-[#FF6B7A] ring-1 ring-[#FF4757]/40 shadow-[0_0_20px_rgba(239,68,68,0.15)]"
                 : "bg-white/[0.03] text-muted-foreground hover:bg-white/[0.06]"
             )}
             aria-pressed={side === "sell"}
@@ -168,7 +168,7 @@ export function TradingPanel({
               className={cn(
                 "flex-1 rounded-lg py-1.5 text-[11px] font-bold uppercase tracking-wide transition-colors",
                 orderType === t
-                  ? "bg-[#4F46FF]/16 text-[#C7D2FE]"
+                  ? "bg-[#6C5CE7]/16 text-[#C9C1FF]"
                   : "text-muted-foreground hover:bg-white/[0.05] hover:text-slate-200"
               )}
               aria-pressed={orderType === t}
@@ -182,7 +182,7 @@ export function TradingPanel({
         <div className="space-y-1.5">
           <Label className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
             Price (USDT)
-            {orderType === "market" && <span className="text-[10px] normal-case tracking-normal text-[#22D3EE]">Market price</span>}
+            {orderType === "market" && <span className="text-[10px] normal-case tracking-normal text-[#74B9FF]">Market price</span>}
           </Label>
           {orderType === "market" ? (
             <div className="flex h-10 items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 text-sm tabular-nums">
@@ -228,7 +228,7 @@ export function TradingPanel({
                 key={p}
                 type="button"
                 onClick={() => setPercent(p)}
-                className="rounded-lg border border-white/[0.07] bg-white/[0.02] py-1 text-[10px] font-bold text-muted-foreground transition-colors hover:border-[#6366F1]/35 hover:text-[#C7D2FE]"
+                className="rounded-lg border border-white/[0.07] bg-white/[0.02] py-1 text-[10px] font-bold text-muted-foreground transition-colors hover:border-[#8B7CF7]/35 hover:text-[#C9C1FF]"
               >
                 {p}%
               </button>
@@ -248,18 +248,18 @@ export function TradingPanel({
           </div>
           <div className="flex justify-between border-t border-white/[0.06] pt-1.5 font-semibold text-muted-foreground">
             <span>Total incl. fee</span>
-            <span className="tabular-nums text-[#C7D2FE]">{formatUsd(total + fee)}</span>
+            <span className="tabular-nums text-[#C9C1FF]">{formatUsd(total + fee)}</span>
           </div>
         </div>
 
         {/* Validation */}
         {validation && (
-          <p role="alert" className="rounded-lg bg-[#EF4444]/10 px-3 py-2 text-[11px] font-medium text-[#FCA5A5]">
+          <p role="alert" className="rounded-lg bg-[#FF4757]/10 px-3 py-2 text-[11px] font-medium text-[#FF9AA4]">
             {validation}
           </p>
         )}
         {lastConfirm && (
-          <p className="flex items-start gap-2 rounded-lg bg-[#22C55E]/10 px-3 py-2 text-[11px] leading-relaxed text-[#86EFAC]">
+          <p className="flex items-start gap-2 rounded-lg bg-[#00D09C]/10 px-3 py-2 text-[11px] leading-relaxed text-[#86EFAC]">
             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {lastConfirm}
           </p>
@@ -271,8 +271,8 @@ export function TradingPanel({
           className={cn(
             "h-11 w-full rounded-xl text-sm font-bold text-white transition-all active:scale-[0.99]",
             side === "buy"
-              ? "bg-gradient-to-r from-[#16A34A] to-[#22C55E] shadow-[0_0_24px_rgba(34,197,94,0.3)]"
-              : "bg-gradient-to-r from-[#DC2626] to-[#EF4444] shadow-[0_0_24px_rgba(239,68,68,0.3)]"
+              ? "bg-gradient-to-r from-[#16A34A] to-[#00D09C] shadow-[0_0_24px_rgba(34,197,94,0.3)]"
+              : "bg-gradient-to-r from-[#DC2626] to-[#FF4757] shadow-[0_0_24px_rgba(239,68,68,0.3)]"
           )}
         >
           {submitting ? (

@@ -28,8 +28,8 @@ export function ChangeBadge({
         size === "md" && "px-2 py-0.5 text-xs",
         size === "lg" && "px-2.5 py-1 text-sm",
         positive
-          ? "bg-[#22C55E]/12 text-[#4ADE80]"
-          : "bg-[#EF4444]/12 text-[#F87171]",
+          ? "bg-[#00D09C]/12 text-[#00E5B0]"
+          : "bg-[#FF4757]/12 text-[#FF6B7A]",
         className
       )}
     >
@@ -46,9 +46,9 @@ export function ChangeBadge({
 }
 
 const STATUS_META: Record<TransactionStatus, { label: string; className: string }> = {
-  completed: { label: "Completed", className: "bg-[#22C55E]/12 text-[#4ADE80] border-[#22C55E]/25" },
+  completed: { label: "Completed", className: "bg-[#00D09C]/12 text-[#00E5B0] border-[#00D09C]/25" },
   pending: { label: "Pending", className: "bg-[#F59E0B]/12 text-[#FBBF24] border-[#F59E0B]/25" },
-  failed: { label: "Failed", className: "bg-[#EF4444]/12 text-[#F87171] border-[#EF4444]/25" },
+  failed: { label: "Failed", className: "bg-[#FF4757]/12 text-[#FF6B7A] border-[#FF4757]/25" },
 };
 
 export function StatusBadge({ status }: { status: TransactionStatus }) {
@@ -63,9 +63,9 @@ export function StatusBadge({ status }: { status: TransactionStatus }) {
       <span
         className={cn(
           "h-1.5 w-1.5 rounded-full",
-          status === "completed" && "bg-[#22C55E]",
+          status === "completed" && "bg-[#00D09C]",
           status === "pending" && "bg-[#F59E0B] animate-pulse",
-          status === "failed" && "bg-[#EF4444]"
+          status === "failed" && "bg-[#FF4757]"
         )}
       />
       {meta.label}
@@ -78,7 +78,7 @@ export function DemoBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[#06B6D4]/35 bg-[#06B6D4]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#22D3EE]",
+        "inline-flex items-center gap-1.5 rounded-full border border-[#4D9FFF]/35 bg-[#4D9FFF]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#74B9FF]",
         compact && "px-2 py-0.5"
       )}
       title="All balances, orders and transactions in this environment are sample data. No real funds move."
@@ -117,8 +117,8 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#EF4444]/20 bg-[#EF4444]/5 px-6 py-10 text-center">
-      <AlertTriangle className="h-8 w-8 text-[#F87171]" aria-hidden="true" />
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#FF4757]/20 bg-[#FF4757]/5 px-6 py-10 text-center">
+      <AlertTriangle className="h-8 w-8 text-[#FF6B7A]" aria-hidden="true" />
       <p className="text-sm text-slate-300">{message}</p>
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry} className="gap-2">
